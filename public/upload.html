@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Select Patient — LIS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand"><span class="brand-dot"></span>LIS</a>
+      <nav class="main-nav" id="main-nav"></nav>
+    </div>
+  </header>
+
+  <main class="main-narrow" style="padding-top:40px">
+    <div style="width:100%;max-width:540px;padding:0 16px">
+      <div class="card fade-up">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+          <a href="admin-dashboard.html" class="btn btn-ghost" style="padding:6px 12px;font-size:0.85rem">← Back</a>
+          <div>
+            <h2 style="font-size:1.15rem;font-weight:700">Step 1 — Select Patient</h2>
+            <p class="muted small">Choose who this lab report is for</p>
+          </div>
+        </div>
+
+        <div class="form">
+          <div>
+            <label class="form-label">Choose from registered patients</label>
+            <select class="form-input" name="patient_select" id="patient-select">
+              <option value="">Loading patients…</option>
+            </select>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;margin:4px 0">
+            <hr style="flex:1;border:none;border-top:1px solid var(--border)">
+            <span class="muted small">or</span>
+            <hr style="flex:1;border:none;border-top:1px solid var(--border)">
+          </div>
+
+          <div>
+            <label class="form-label">Search by name, phone or Patient ID</label>
+            <input class="form-input" type="tel" name="patient_phone" id="patient-phone" placeholder="e.g. Ashok, 9876543210, or ALIS-ASHO-2603-0001" />
+          </div>
+
+          <button class="btn btn-primary" id="next-btn" type="button" style="width:100%;margin-top:6px">
+            Next — Select Tests →
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-text">© 2025 LIS — Lab Information Service</span>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>

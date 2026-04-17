@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>View Report — Railway Lab Report Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">Railway Lab Report Portal</div>
+      <nav class="main-nav">
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="nav-link">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container center-full">
+    <article class="card form-card">
+      <h2 class="form-title">View a report</h2>
+      <form class="form" autocomplete="off" novalidate>
+        <!-- In real system: user would be logged in and see their own reports -->
+        <label class="form-label">Enter Report ID</label>
+        <input class="form-input" type="text" name="reportId" placeholder="e.g. 0507OP011" required />
+
+        <button class="btn btn-primary" type="submit">View Report</button>
+
+        <p class="muted small">Note: In this static demo, the button is a placeholder. Dynamic fetching will be implemented later.</p>
+      </form>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 ALIS • Created by </p>
+    </div>
+  </footer>
+</body>
+</html>

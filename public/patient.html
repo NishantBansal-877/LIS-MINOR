@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Patient Reports — LIS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand"><span class="brand-dot"></span>LIS</a>
+      <nav class="main-nav" id="main-nav"></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="loading-state" style="text-align:center;padding:60px;color:var(--muted)">
+        Loading patient reports…
+      </div>
+
+      <div id="content-state" style="display:none">
+        <div class="page-header">
+          <div>
+            <h2 id="patient-name">—</h2>
+            <p class="muted small" id="patient-pid"></p>
+          </div>
+          <a href="#" id="back-btn" class="btn btn-ghost">← Back</a>
+        </div>
+
+        <div id="report-grid" class="report-grid"></div>
+      </div>
+
+      <div id="error-state" style="display:none;text-align:center;padding:60px">
+        <p style="color:var(--danger);font-weight:600" id="error-msg">Patient not found.</p>
+        <a href="index.html" class="btn btn-ghost" style="margin-top:16px">Go Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-text">© 2025 LIS — Lab Information Service</span>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/patient.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KFT — LIS</title>
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">LIS — Lab Information Service</a>
+      <nav class="main-nav">
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="nav-link">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card form-card wide">
+      <h2 class="form-title">Kidney Function Test — Enter parameters</h2>
+
+      <div class="muted small" style="margin-bottom:8px">Patient: Ashok Kumar Mishra — ALIS-ASH231025-001</div>
+
+      <form class="form" novalidate>
+        <div class="grid-2">
+          <div>
+            <label class="form-label">Serum Urea (mg/dL)</label>
+            <input class="form-input" type="text" name="urea" placeholder="24.5" />
+          </div>
+
+          <div>
+            <label class="form-label">Serum Creatinine (mg/dL)</label>
+            <input class="form-input" type="text" name="creatinine" placeholder="1.23" />
+          </div>
+
+          <div>
+            <label class="form-label">Serum Uric Acid (mg/dL)</label>
+            <input class="form-input" type="text" name="uric" placeholder="7.8" />
+          </div>
+
+          <div>
+            <label class="form-label">Total Protein (g/dL)</label>
+            <input class="form-input" type="text" name="tprotein" placeholder="6.66" />
+          </div>
+
+          <div>
+            <label class="form-label">Albumin (g/dL)</label>
+            <input class="form-input" type="text" name="albumin" placeholder="4.02" />
+          </div>
+        </div>
+
+        <label class="form-label">Comments</label>
+        <textarea class="form-input" name="comments" rows="3" placeholder="Optional notes"></textarea>
+
+        <div class="form-row">
+          <button class="btn btn-success" type="submit">Submit Lab Information</button>
+          <a class="btn btn-ghost" href="select-tests.html">Back</a>
+        </div>
+
+      </form>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 LIS • Created by </p>
+    </div>
+  </footer>
+<script src="js/api.js"></script><script src="js/test-form.js"></script>
+</body>
+</html>

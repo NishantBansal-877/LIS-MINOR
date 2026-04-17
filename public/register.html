@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — LIS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand"><span class="brand-dot"></span>LIS</a>
+      <nav class="main-nav">
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="nav-link active">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="center-full">
+    <div style="width:100%;max-width:520px;padding:0 16px">
+      <div class="card fade-up">
+        <div style="margin-bottom:22px">
+          <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:6px">Create account</h2>
+          <p class="muted small">Register to access your lab reports online</p>
+        </div>
+
+        <div class="form">
+          <div class="grid-2">
+            <div>
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" name="name" placeholder="Ashok Kumar" />
+            </div>
+            <div>
+              <label class="form-label">Phone Number</label>
+              <input class="form-input" type="tel" name="phone" placeholder="+91 98xxxxxxxx" />
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label">Email (optional)</label>
+            <input class="form-input" type="email" name="email" placeholder="name@example.com" />
+          </div>
+
+          <div>
+            <label class="form-label">Gender</label>
+            <div style="display:flex;gap:20px;margin-top:8px">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;font-size:0.9rem">
+                <input type="radio" name="gender" value="male" style="accent-color:var(--accent)" /> Male
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;font-size:0.9rem">
+                <input type="radio" name="gender" value="female" style="accent-color:var(--accent)" /> Female
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label">Your Patient ID (auto-generated)</label>
+            <input class="form-input" type="text" name="patient_id" readonly style="opacity:0.6;font-family:'DM Mono',monospace;font-size:0.85rem" placeholder="Fill name & phone above…" />
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="form-label">Password</label>
+              <input class="form-input" type="password" name="password" placeholder="Min. 6 characters" />
+            </div>
+            <div>
+              <label class="form-label">Confirm Password</label>
+              <input class="form-input" type="password" name="confirm_password" placeholder="Repeat password" />
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="button" style="width:100%;margin-top:6px">Create Account</button>
+        </div>
+
+        <hr class="divider" style="margin-top:20px">
+        <p class="muted small" style="text-align:center">Already registered? <a href="login.html" style="color:var(--accent);text-decoration:none;font-weight:600">Sign in</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-text">© 2025 LIS — Lab Information Service</span>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

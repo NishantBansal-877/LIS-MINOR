@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LFT — LIS</title>
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">LIS — Lab Information Service</a>
+      <nav class="main-nav">
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="nav-link">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card form-card wide">
+      <h2 class="form-title">Liver Function Test — Enter parameters</h2>
+
+      <div class="muted small" style="margin-bottom:8px">Patient: Ashok Kumar Mishra — ALIS-ASH231025-001</div>
+
+      <form class="form" novalidate>
+        <div class="grid-2">
+          <div>
+            <label class="form-label">Total Bilirubin (mg/dL)</label>
+            <input class="form-input" type="text" name="tbili" placeholder="1.03" />
+          </div>
+
+          <div>
+            <label class="form-label">Conjugated Bilirubin (mg/dL)</label>
+            <input class="form-input" type="text" name="cbili" placeholder="0.29" />
+          </div>
+
+          <div>
+            <label class="form-label">AST / SGOT (U/L)</label>
+            <input class="form-input" type="text" name="ast" placeholder="41.9" />
+          </div>
+
+          <div>
+            <label class="form-label">ALT / SGPT (U/L)</label>
+            <input class="form-input" type="text" name="alt" placeholder="49.9" />
+          </div>
+
+          <div>
+            <label class="form-label">ALP (U/L)</label>
+            <input class="form-input" type="text" name="alp" placeholder="136" />
+          </div>
+
+          <div>
+            <label class="form-label">Lipid Profile (summary)</label>
+            <input class="form-input" type="text" name="lipid" placeholder="Cholesterol 174, Triglycerides 209, HDL 39.4, LDL 93.2" />
+          </div>
+        </div>
+
+        <label class="form-label">Electrolytes / Others (brief)</label>
+        <div class="grid-2">
+          <div>
+            <label class="form-label">Sodium (mmol/L)</label>
+            <input class="form-input" type="text" name="sodium" placeholder="137.4" />
+          </div>
+
+          <div>
+            <label class="form-label">Potassium (mmol/L)</label>
+            <input class="form-input" type="text" name="potassium" placeholder="3.5" />
+          </div>
+
+          <div>
+            <label class="form-label">Chloride (mmol/L)</label>
+            <input class="form-input" type="text" name="chloride" placeholder="102.5" />
+          </div>
+
+          <div>
+            <label class="form-label">Serum Amylase (U/L)</label>
+            <input class="form-input" type="text" name="amylase" placeholder="77" />
+          </div>
+        </div>
+
+        <label class="form-label">Comments</label>
+        <textarea class="form-input" name="comments" rows="3" placeholder="Optional notes"></textarea>
+
+        <div class="form-row">
+          <button class="btn btn-success" type="submit">Submit Lab Information</button>
+          <a class="btn btn-ghost" href="select-tests.html">Back</a>
+        </div>
+
+      </form>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 LIS • Created by </p>
+    </div>
+  </footer>
+<script src="js/api.js"></script><script src="js/test-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Infection Tests — LIS</title>
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">LIS — Lab Information Service</a>
+      <nav class="main-nav">
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="nav-link">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container center-full">
+    <article class="card form-card">
+      <h2 class="form-title">Infection Rapid Tests — Mark Positive / Negative</h2>
+
+      <div class="muted small" style="margin-bottom:8px">Patient: Ashok Kumar Mishra — ALIS-ASH231025-001</div>
+
+      <form class="form" novalidate>
+        <fieldset class="test-fieldset">
+          <legend style="font-weight:800">Rapid Tests</legend>
+
+          <div class="radio-row">
+            <span>Malaria PV/PF rapid test</span>
+            <div class="radio-group">
+              <label><input type="radio" name="malaria" value="positive" /> Positive</label>
+              <label><input type="radio" name="malaria" value="negative" checked /> Negative</label>
+            </div>
+          </div>
+
+          <div class="radio-row">
+            <span>HIV test</span>
+            <div class="radio-group">
+              <label><input type="radio" name="hiv" value="positive" /> Positive</label>
+              <label><input type="radio" name="hiv" value="negative" checked /> Negative</label>
+            </div>
+          </div>
+
+          <div class="radio-row">
+            <span>HBsAg test</span>
+            <div class="radio-group">
+              <label><input type="radio" name="hbsag" value="positive" /> Positive</label>
+              <label><input type="radio" name="hbsag" value="negative" checked /> Negative</label>
+            </div>
+          </div>
+
+          <div class="radio-row">
+            <span>VDRL test</span>
+            <div class="radio-group">
+              <label><input type="radio" name="vdrl" value="positive" /> Positive</label>
+              <label><input type="radio" name="vdrl" value="negative" checked /> Negative</label>
+            </div>
+          </div>
+
+          <div class="radio-row">
+            <span>Dengue test</span>
+            <div class="radio-group">
+              <label><input type="radio" name="dengue" value="positive" /> Positive</label>
+              <label><input type="radio" name="dengue" value="negative" checked /> Negative</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-row" style="margin-top:12px">
+          <button class="btn btn-success" type="submit">Submit Results</button>
+          <a class="btn btn-ghost" href="select-tests.html">Back</a>
+        </div>
+
+      </form>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 LIS • Created by </p>
+    </div>
+  </footer>
+<script src="js/api.js"></script><script src="js/test-form.js"></script>
+</body>
+</html>

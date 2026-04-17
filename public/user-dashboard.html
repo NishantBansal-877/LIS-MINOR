@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Reports — LIS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand"><span class="brand-dot"></span>LIS</a>
+      <nav class="main-nav" id="main-nav"></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h2 id="user-greeting">My Lab Reports</h2>
+          <p class="muted small" id="user-pid"></p>
+        </div>
+        <select class="form-input" id="sort-select" style="width:170px">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+
+      <div id="report-grid" class="report-grid">
+        <div class="card" style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted)">Loading your reports…</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-text">© 2025 LIS — Lab Information Service</span>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/user-dashboard.js"></script>
+</body>
+</html>

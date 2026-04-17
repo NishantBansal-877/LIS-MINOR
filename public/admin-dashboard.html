@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard — LIS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand"><span class="brand-dot"></span>LIS</a>
+      <nav class="main-nav" id="main-nav"></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h2 id="admin-greeting">Admin Dashboard</h2>
+          <p class="muted small">Manage lab reports for all non-railway patients</p>
+        </div>
+        <a href="upload.html" class="btn btn-primary">+ Add Lab Report</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-total">—</div>
+          <div class="stat-desc">Total Reports</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-month">—</div>
+          <div class="stat-desc">This Month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-patients">—</div>
+          <div class="stat-desc">Registered Patients</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <input class="form-input" type="text" id="search-input" placeholder="Search by patient name or ID…" style="flex:1;min-width:180px" />
+          <select class="form-input" id="sort-select" style="width:160px">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="patient">By patient name</option>
+          </select>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Patient ID</th>
+              <th>Test</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reports-tbody">
+            <tr><td colspan="6" style="text-align:center;padding:28px;color:var(--muted)">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-text">© 2025 LIS — Lab Information Service</span>
+      <span class="footer-text">Railway Health Unit</span>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

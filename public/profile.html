@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile — LIS</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .accordion { border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:14px; }
+    .accordion-header {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:16px 20px; cursor:pointer; user-select:none;
+      background:var(--surface); transition:background .15s;
+    }
+    .accordion-header:hover { background:var(--surface2); }
+    .accordion-header h3 { font-size:0.9rem; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:var(--muted); margin:0; }
+    .accordion-chevron { color:var(--muted); font-size:0.8rem; transition:transform .2s; }
+    .accordion-body { padding:20px; display:none; border-top:1px solid var(--border); background:var(--bg2); }
+    .accordion.open .accordion-body { display:block; }
+    .accordion.open .accordion-chevron { transform:rotate(180deg); }
+    .detail-row { display:flex; align-items:flex-start; gap:8px; margin-bottom:4px; }
+    .detail-label { font-size:0.8rem; color:var(--muted); font-weight:600; min-width:110px; padding-top:2px; }
+    .detail-value { font-weight:600; font-size:0.95rem; flex:1; }
+    .edit-input { display:none; }
+    .editing .detail-value { display:none; }
+    .editing .edit-input { display:block; width:100%; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand"><span class="brand-dot"></span>LIS</a>
+      <nav class="main-nav" id="main-nav"></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" style="max-width:700px">
+      <div class="page-header">
+        <div>
+          <h2 id="profile-title">My Profile</h2>
+          <p class="muted small" id="profile-role-label"></p>
+        </div>
+        <a id="back-btn" href="#" class="btn btn-ghost">← Dashboard</a>
+      </div>
+
+      <!-- Account Details accordion -->
+      <div class="accordion open" id="acc-details">
+        <div class="accordion-header" onclick="toggleAcc('acc-details')">
+          <h3>Account Details</h3>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button id="edit-btn" class="btn btn-ghost" style="padding:5px 14px;font-size:0.82rem" onclick="event.stopPropagation();toggleEdit()">Edit</button>
+            <span class="accordion-chevron">▼</span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div style="display:flex;flex-direction:column;gap:14px" id="details-body">
+            <!-- Rows injected by JS -->
+          </div>
+          <div id="edit-actions" style="display:none;margin-top:18px;display:none;gap:10px" class="form-row">
+            <button class="btn btn-success" id="save-btn" onclick="saveProfile()">Save Changes</button>
+            <button class="btn btn-ghost"   id="cancel-btn" onclick="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Change Password accordion -->
+      <div class="accordion" id="acc-password">
+        <div class="accordion-header" onclick="toggleAcc('acc-password')">
+          <h3>Change Password</h3>
+          <span class="accordion-chevron">▼</span>
+        </div>
+        <div class="accordion-body">
+          <div class="form" style="max-width:420px">
+            <div>
+              <label class="form-label">Current Password</label>
+              <input class="form-input" type="password" id="cp-current" placeholder="Enter your current password" />
+            </div>
+            <div>
+              <label class="form-label">New Password</label>
+              <input class="form-input" type="password" id="cp-new" placeholder="Min. 6 characters" />
+            </div>
+            <div>
+              <label class="form-label">Confirm New Password</label>
+              <input class="form-input" type="password" id="cp-confirm" placeholder="Repeat new password" />
+            </div>
+            <button class="btn btn-primary" id="cp-btn" type="button" style="margin-top:4px">Update Password</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin only: Reset Patient Password accordion -->
+      <div class="accordion" id="acc-reset" style="display:none">
+        <div class="accordion-header" onclick="toggleAcc('acc-reset')">
+          <h3>Reset a Patient's Password</h3>
+          <span class="accordion-chevron">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p class="muted small" style="margin-bottom:16px">Use this if a patient has forgotten their password and cannot log in.</p>
+          <div class="form" style="max-width:480px">
+            <div>
+              <label class="form-label">Select Patient</label>
+              <select class="form-input" id="rp-select"><option value="">Loading…</option></select>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="form-label">New Password</label>
+                <input class="form-input" type="text" id="rp-new" placeholder="e.g. Welcome@123" />
+              </div>
+              <div>
+                <label class="form-label">Confirm</label>
+                <input class="form-input" type="text" id="rp-confirm" placeholder="Repeat" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="rp-btn" type="button">Reset Patient Password</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-text">© 2025 LIS — Lab Information Service</span>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CVC — ALIS</title>
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">LIS — Lab Information Service</a>
+      <nav class="main-nav">
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="nav-link">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card form-card wide">
+      <h2 class="form-title">CVC (Complete Blood Picture) — Enter parameters</h2>
+
+      <!-- Patient: in final app this will be pre-filled from selection -->
+      <div class="muted small" style="margin-bottom:8px">Patient: Ashok Kumar Mishra — ALIS-ASH231025-001</div>
+
+      <form class="form" novalidate>
+        <div class="grid-2">
+          <div>
+            <label class="form-label">Hemoglobin (g/dL)</label>
+            <input class="form-input" type="text" name="hemoglobin" placeholder="14.2" />
+          </div>
+
+          <div>
+            <label class="form-label">Hematocrit (PCV %)</label>
+            <input class="form-input" type="text" name="hematocrit" placeholder="42.7" />
+          </div>
+
+          <div>
+            <label class="form-label">MCV (fl)</label>
+            <input class="form-input" type="text" name="mcv" placeholder="87.0" />
+          </div>
+
+          <div>
+            <label class="form-label">MCH (pg)</label>
+            <input class="form-input" type="text" name="mch" placeholder="28.9" />
+          </div>
+
+          <div>
+            <label class="form-label">MCHC (g/dL)</label>
+            <input class="form-input" type="text" name="mchc" placeholder="33.3" />
+          </div>
+
+          <div>
+            <label class="form-label">Total RBC (10⁶/mm³)</label>
+            <input class="form-input" type="text" name="rbc" placeholder="4.91" />
+          </div>
+
+          <div>
+            <label class="form-label">RDW CV (%)</label>
+            <input class="form-input" type="text" name="rdw_cv" placeholder="12.7" />
+          </div>
+
+          <div>
+            <label class="form-label">RDW SD (fl)</label>
+            <input class="form-input" type="text" name="rdw_sd" placeholder="42.8" />
+          </div>
+
+          <div>
+            <label class="form-label">Total WBC (/mm³)</label>
+            <input class="form-input" type="text" name="wbc" placeholder="5400" />
+          </div>
+
+          <div>
+            <label class="form-label">Neutrophils (%)</label>
+            <input class="form-input" type="text" name="neutrophils" placeholder="50.7" />
+          </div>
+
+          <div>
+            <label class="form-label">Lymphocytes (%)</label>
+            <input class="form-input" type="text" name="lymphocytes" placeholder="37.7" />
+          </div>
+
+          <div>
+            <label class="form-label">Monocytes (%)</label>
+            <input class="form-input" type="text" name="monocytes" placeholder="4.6" />
+          </div>
+
+          <div>
+            <label class="form-label">Eosinophils (%)</label>
+            <input class="form-input" type="text" name="eosinophils" placeholder="7.0" />
+          </div>
+
+          <div>
+            <label class="form-label">Basophils (%)</label>
+            <input class="form-input" type="text" name="basophils" placeholder="-" />
+          </div>
+
+          <div>
+            <label class="form-label">Platelet Count (Lac/mm³)</label>
+            <input class="form-input" type="text" name="platelets" placeholder="1.60" />
+          </div>
+        </div>
+
+        <label class="form-label">Comments</label>
+        <textarea class="form-input" name="comments" rows="3" placeholder="Optional notes"></textarea>
+
+        <div class="form-row">
+          <button class="btn btn-success" type="submit">Submit Lab Information</button>
+          <a class="btn btn-ghost" href="select-tests.html">Back</a>
+        </div>
+
+      </form>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 LIS • Created by </p>
+    </div>
+  </footer>
+<script src="js/api.js"></script><script src="js/test-form.js"></script>
+</body>
+</html>

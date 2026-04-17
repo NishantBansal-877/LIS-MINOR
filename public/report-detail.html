@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Report Details — LIS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand"><span class="brand-dot"></span>LIS</a>
+      <nav class="main-nav" id="main-nav"></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <a href="#" id="back-btn" class="btn btn-ghost" style="padding:7px 14px;font-size:0.85rem">← Back</a>
+          <div>
+            <h2 id="report-title" style="font-size:1.2rem;font-weight:700">Loading…</h2>
+            <p class="muted small" id="report-meta"></p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span id="report-date" class="muted small"></span>
+          <a href="#" id="download-btn" class="btn btn-ghost">Download PDF</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:16px">Test Parameters</h4>
+        <div id="params-grid" class="grid-2" style="gap:16px">
+          <div style="color:var(--muted)">Loading parameters…</div>
+        </div>
+
+        <div id="comments-section" style="display:none;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+          <h4 style="font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:8px">Remarks</h4>
+          <p id="comments-text" class="muted small"></p>
+        </div>
+
+        <p class="muted small" style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">
+          All results require clinical correlation. Please consult your physician for interpretation.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-text">© 2025 LIS — Lab Information Service</span>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/report-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Select Tests — LIS</title>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">LIS — Lab Information Service</a>
+        <nav class="main-nav">
+          <!-- updated by api.js updateNav() -->
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="card form-card">
+        <!-- Patient info banner -->
+        <div
+          id="patient-banner"
+          style="
+            background: rgba(0, 200, 150, 0.08);
+            border: 1px solid rgba(0, 200, 150, 0.2);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            display: none;
+          "
+        >
+          <span class="muted small">Selected patient: </span>
+          <strong id="patient-name-display">—</strong>
+          <span class="muted small" id="patient-id-display"></span>
+        </div>
+
+        <h2 class="form-title">Step 2 — Choose test(s)</h2>
+
+        <div class="test-cards">
+          <label class="test-card" for="t-cvc">
+            <div
+              style="
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h4>CVC (Complete Blood Count)</h4>
+                <p class="muted">
+                  Hemoglobin, Hematocrit, RBC, WBC, Platelets, RBC indices etc.
+                </p>
+              </div>
+              <input id="t-cvc" type="checkbox" name="tests" value="cvc" />
+            </div>
+          </label>
+
+          <label class="test-card" for="t-lft">
+            <div
+              style="
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h4>Liver Function Test (LFT)</h4>
+                <p class="muted">
+                  Bilirubin, AST, ALT, ALP, Electrolytes, Lipid profile
+                </p>
+              </div>
+              <input id="t-lft" type="checkbox" name="tests" value="lft" />
+            </div>
+          </label>
+
+          <label class="test-card" for="t-kft">
+            <div
+              style="
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h4>Kidney Function Test (KFT)</h4>
+                <p class="muted">
+                  Urea, Creatinine, Uric acid, Total protein, Albumin
+                </p>
+              </div>
+              <input id="t-kft" type="checkbox" name="tests" value="kft" />
+            </div>
+          </label>
+
+          <label class="test-card" for="t-infections">
+            <div
+              style="
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <h4>Infection Rapid Tests</h4>
+                <p class="muted">
+                  Malaria PV/PF, HIV, HBsAg, VDRL, Dengue (Positive / Negative)
+                </p>
+              </div>
+              <input
+                id="t-infections"
+                type="checkbox"
+                name="tests"
+                value="infections"
+              />
+            </div>
+          </label>
+        </div>
+
+        <!-- Progress indicator (shown when filling tests one by one) -->
+        <div id="progress-bar" style="display: none; margin-top: 16px">
+          <div class="muted small" style="margin-bottom: 6px">
+            Filling test <strong id="progress-current">1</strong> of
+            <strong id="progress-total">1</strong>:
+            <strong id="progress-test-name" style="color: #00c896"></strong>
+          </div>
+          <div
+            style="
+              height: 6px;
+              background: rgba(255, 255, 255, 0.08);
+              border-radius: 4px;
+              overflow: hidden;
+            "
+          >
+            <div
+              id="progress-fill"
+              style="
+                height: 100%;
+                background: #00c896;
+                border-radius: 4px;
+                transition: width 0.4s;
+                width: 0%;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top: 16px">
+          <button id="fill-tests-btn" class="btn btn-primary" type="button">
+            Fill Selected Tests
+          </button>
+          <a href="upload.html" class="btn btn-ghost">← Back to Step 1</a>
+        </div>
+
+        <p id="select-hint" class="muted small" style="margin-top: 10px">
+          Select one or more tests above, then click
+          <strong>Fill Selected Tests</strong> to enter values one by one.
+        </p>
+      </article>
+    </main>
+
+    <!-- ── Inline test forms (shown one at a time in a modal overlay) ── -->
+    <div
+      id="test-modal"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        overflow-y: auto;
+        padding: 30px 16px;
+      "
+    >
+      <div
+        id="test-modal-inner"
+        style="
+          max-width: 780px;
+          margin: 0 auto;
+          background: #141d2b;
+          border-radius: 14px;
+          padding: 28px 30px;
+          position: relative;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+          "
+        >
+          <div>
+            <h3 id="modal-title" style="margin: 0"></h3>
+            <div class="muted small" id="modal-patient-info"></div>
+          </div>
+          <div
+            id="modal-step-badge"
+            style="
+              background: rgba(0, 200, 150, 0.12);
+              border: 1px solid rgba(0, 200, 150, 0.3);
+              border-radius: 20px;
+              padding: 4px 14px;
+              font-size: 12px;
+              color: #00c896;
+              font-weight: 600;
+            "
+          ></div>
+        </div>
+
+        <!-- CVC form -->
+        <div id="form-cvc" class="test-form-body" style="display: none">
+          <div class="grid-2">
+            <div>
+              <label class="form-label">Hemoglobin (g/dL)</label
+              ><input class="form-input" name="hemoglobin" placeholder="14.2" />
+            </div>
+            <div>
+              <label class="form-label">Hematocrit / PCV (%)</label
+              ><input class="form-input" name="hematocrit" placeholder="42.7" />
+            </div>
+            <div>
+              <label class="form-label">MCV (fl)</label
+              ><input class="form-input" name="mcv" placeholder="87.0" />
+            </div>
+            <div>
+              <label class="form-label">MCH (pg)</label
+              ><input class="form-input" name="mch" placeholder="28.9" />
+            </div>
+            <div>
+              <label class="form-label">MCHC (g/dL)</label
+              ><input class="form-input" name="mchc" placeholder="33.3" />
+            </div>
+            <div>
+              <label class="form-label">Total RBC (10⁶/mm³)</label
+              ><input class="form-input" name="rbc" placeholder="4.91" />
+            </div>
+            <div>
+              <label class="form-label">RDW CV (%)</label
+              ><input class="form-input" name="rdw_cv" placeholder="12.7" />
+            </div>
+            <div>
+              <label class="form-label">RDW SD (fl)</label
+              ><input class="form-input" name="rdw_sd" placeholder="42.8" />
+            </div>
+            <div>
+              <label class="form-label">Total WBC (/mm³)</label
+              ><input class="form-input" name="wbc" placeholder="5400" />
+            </div>
+            <div>
+              <label class="form-label">Neutrophils (%)</label
+              ><input
+                class="form-input"
+                name="neutrophils"
+                placeholder="50.7"
+              />
+            </div>
+            <div>
+              <label class="form-label">Lymphocytes (%)</label
+              ><input
+                class="form-input"
+                name="lymphocytes"
+                placeholder="37.7"
+              />
+            </div>
+            <div>
+              <label class="form-label">Monocytes (%)</label
+              ><input class="form-input" name="monocytes" placeholder="4.6" />
+            </div>
+            <div>
+              <label class="form-label">Eosinophils (%)</label
+              ><input class="form-input" name="eosinophils" placeholder="7.0" />
+            </div>
+            <div>
+              <label class="form-label">Basophils (%)</label
+              ><input class="form-input" name="basophils" placeholder="0" />
+            </div>
+            <div>
+              <label class="form-label">Platelet Count (Lac/mm³)</label
+              ><input class="form-input" name="platelets" placeholder="1.60" />
+            </div>
+          </div>
+        </div>
+
+        <!-- LFT form -->
+        <div id="form-lft" class="test-form-body" style="display: none">
+          <div class="grid-2">
+            <div>
+              <label class="form-label">Total Bilirubin (mg/dL)</label
+              ><input class="form-input" name="tbili" placeholder="1.03" />
+            </div>
+            <div>
+              <label class="form-label">Conjugated Bilirubin (mg/dL)</label
+              ><input class="form-input" name="cbili" placeholder="0.29" />
+            </div>
+            <div>
+              <label class="form-label">AST / SGOT (U/L)</label
+              ><input class="form-input" name="ast" placeholder="41.9" />
+            </div>
+            <div>
+              <label class="form-label">ALT / SGPT (U/L)</label
+              ><input class="form-input" name="alt" placeholder="49.9" />
+            </div>
+            <div>
+              <label class="form-label">ALP (U/L)</label
+              ><input class="form-input" name="alp" placeholder="136" />
+            </div>
+            <div>
+              <label class="form-label">Lipid Profile summary</label
+              ><input
+                class="form-input"
+                name="lipid"
+                placeholder="Cholesterol 174, TG 209..."
+              />
+            </div>
+            <div>
+              <label class="form-label">Sodium (mmol/L)</label
+              ><input class="form-input" name="sodium" placeholder="137.4" />
+            </div>
+            <div>
+              <label class="form-label">Potassium (mmol/L)</label
+              ><input class="form-input" name="potassium" placeholder="3.5" />
+            </div>
+            <div>
+              <label class="form-label">Chloride (mmol/L)</label
+              ><input class="form-input" name="chloride" placeholder="102.5" />
+            </div>
+            <div>
+              <label class="form-label">Serum Amylase (U/L)</label
+              ><input class="form-input" name="amylase" placeholder="77" />
+            </div>
+          </div>
+        </div>
+
+        <!-- KFT form -->
+        <div id="form-kft" class="test-form-body" style="display: none">
+          <div class="grid-2">
+            <div>
+              <label class="form-label">Serum Urea (mg/dL)</label
+              ><input class="form-input" name="urea" placeholder="24.5" />
+            </div>
+            <div>
+              <label class="form-label">Serum Creatinine (mg/dL)</label
+              ><input class="form-input" name="creatinine" placeholder="1.23" />
+            </div>
+            <div>
+              <label class="form-label">Serum Uric Acid (mg/dL)</label
+              ><input class="form-input" name="uric" placeholder="7.8" />
+            </div>
+            <div>
+              <label class="form-label">Total Protein (g/dL)</label
+              ><input class="form-input" name="tprotein" placeholder="6.66" />
+            </div>
+            <div>
+              <label class="form-label">Albumin (g/dL)</label
+              ><input class="form-input" name="albumin" placeholder="4.02" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Infections form -->
+        <div id="form-infections" class="test-form-body" style="display: none">
+          <fieldset style="border: none; padding: 0">
+            <div class="radio-row">
+              <span>Malaria PV/PF rapid test</span>
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="malaria" value="positive" />
+                  Positive</label
+                ><label
+                  ><input
+                    type="radio"
+                    name="malaria"
+                    value="negative"
+                    checked
+                  />
+                  Negative</label
+                >
+              </div>
+            </div>
+            <div class="radio-row">
+              <span>HIV test</span>
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="hiv" value="positive" />
+                  Positive</label
+                ><label
+                  ><input type="radio" name="hiv" value="negative" checked />
+                  Negative</label
+                >
+              </div>
+            </div>
+            <div class="radio-row">
+              <span>HBsAg test</span>
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="hbsag" value="positive" />
+                  Positive</label
+                ><label
+                  ><input type="radio" name="hbsag" value="negative" checked />
+                  Negative</label
+                >
+              </div>
+            </div>
+            <div class="radio-row">
+              <span>VDRL test</span>
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="vdrl" value="positive" />
+                  Positive</label
+                ><label
+                  ><input type="radio" name="vdrl" value="negative" checked />
+                  Negative</label
+                >
+              </div>
+            </div>
+            <div class="radio-row">
+              <span>Dengue test</span>
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="dengue" value="positive" />
+                  Positive</label
+                ><label
+                  ><input type="radio" name="dengue" value="negative" checked />
+                  Negative</label
+                >
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Comments (shared) -->
+        <div style="margin-top: 16px">
+          <label class="form-label">Comments / Notes (optional)</label>
+          <textarea
+            id="modal-comments"
+            class="form-input"
+            rows="2"
+            placeholder="Any additional remarks..."
+          ></textarea>
+        </div>
+
+        <!-- Modal action buttons -->
+        <div class="form-row" style="margin-top: 18px">
+          <button id="modal-save-btn" class="btn btn-success" type="button">
+            Save &amp; Continue →
+          </button>
+          <button id="modal-cancel-btn" class="btn btn-danger" type="button">
+            Cancel All
+          </button>
+        </div>
+        <div
+          id="modal-saving"
+          class="muted small"
+          style="margin-top: 8px; display: none"
+        >
+          Saving…
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2025 LIS • Created by</p>
+      </div>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/select-tests.js"></script>
+  </body>
+</html>

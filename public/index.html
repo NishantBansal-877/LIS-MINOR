@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LIS — Lab Information Service</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand"
+          ><span class="brand-dot"></span>LIS</a
+        >
+        <nav class="main-nav" id="main-nav">
+          <a href="login.html" class="nav-link">Login</a>
+          <a
+            href="register.html"
+            class="nav-link btn-primary btn"
+            style="padding: 7px 16px"
+            >Register</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Pre-login view -->
+      <div id="view-guest">
+        <div class="container">
+          <section class="hero-section">
+            <div class="hero-left fade-up">
+              <div class="hero-eyebrow">🏥 Laboratory Health Unit</div>
+              <h1 class="hero-title">
+                Lab results for<br /><span>All Laboratory</span><br />patients
+              </h1>
+              <p class="hero-subtitle">
+                A secure portal for the Laboratory Lab Superintendent to upload
+                structured blood test reports, and for patients to access their
+                own results anytime.
+              </p>
+              <div class="hero-actions">
+                <a href="login.html" class="btn btn-primary"
+                  >Login to your account</a
+                >
+                <a href="register.html" class="btn btn-ghost">Create account</a>
+              </div>
+            </div>
+
+            <div class="hero-right fade-up-2">
+              <div class="feature-item">
+                <div class="feature-icon">🔬</div>
+                <div class="feature-text">
+                  <h4>Structured Test Entry</h4>
+                  <p>
+                    Admin enters CVC, LFT, KFT and infection rapid test values
+                    with full parameter details.
+                  </p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-text">
+                  <h4>Secure & Private</h4>
+                  <p>
+                    Each patient sees only their own reports. Role-based access
+                    keeps all data protected.
+                  </p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">📄</div>
+                <div class="feature-text">
+                  <h4>PDF Download</h4>
+                  <p>
+                    Download any report as a formatted PDF — no physical visit
+                    to the lab needed.
+                  </p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">🧪</div>
+                <div class="feature-text">
+                  <h4>Tests Supported</h4>
+                  <p>
+                    CVC, LFT, KFT, and infection rapid tests — Malaria, HIV,
+                    HBsAg, VDRL, Dengue.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Post-login view (injected by JS) -->
+      <div id="view-loggedin" style="display: none">
+        <div class="container">
+          <div style="padding: 48px 0; text-align: center">
+            <p class="muted small">Redirecting to your dashboard…</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span class="footer-text">© 2025 LIS — Lab Information Service</span>
+        <span class="footer-text">Laboratory Health Unit</span>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const user = getUser();
+        if (user) {
+          document.getElementById("view-guest").style.display = "none";
+          document.getElementById("view-loggedin").style.display = "block";
+          setTimeout(() => {
+            window.location.href =
+              user.role === "admin"
+                ? "admin-dashboard.html"
+                : "user-dashboard.html";
+          }, 300);
+        }
+      });
+    </script>
+  </body>
+</html>
